@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Схема БД «Прокат фильмов»</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">🎬 Прокат фильмов <span class="ver">ER</span></div>
+    <nav>
+        <a href="index.html">Проверка БД</a>
+        <a href="schema.html" class="active">Схема</a>
+        <a href="index.html#vars">Переменные</a>
+        <a href="index.html#files">Файлы</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="built" id="built"></div>
+</header>
+
+<main>
+    <h1>Схема базы данных</h1>
+    <p class="lead">
+        Диаграмма строится не вручную, а из файла <code>postgres/01_schema.sql</code>: состав колонок,
+        первичные и внешние ключи, ограничения — всё прочитано из настоящего SQL. Наведите курсор на
+        таблицу, чтобы подсветить её связи, и нажмите на неё, чтобы увидеть ограничения.
+    </p>
+
+    <div class="toolbar">
+        <button id="zoom-out">−</button>
+        <span class="zoom" id="zoom-label">100%</span>
+        <button id="zoom-in">+</button>
+        <button id="zoom-reset">Сброс</button>
+        <button id="download">⭳ Скачать SVG</button>
+        <span style="flex:1"></span>
+        <span class="legend">
+            <span><i style="background:#6ea8fe"></i>справочник</span>
+            <span><i style="background:#37d399"></i>основная таблица</span>
+            <span><i style="background:#f5c451"></i>связка / учёт</span>
+        </span>
+    </div>
+
+    <div class="diagram-wrap">
+        <svg id="diagram" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+    <h2>Что означают обозначения</h2>
+    <div class="side">
+        <div class="card">
+            <h3>Ключи и связи</h3>
+            <ul>
+                <li><code>PK</code> — первичный ключ, <code>FK</code> — внешний ключ</li>
+                <li>стрелка идёт от дочерней таблицы к родительской</li>
+                <li><code>NULL</code> у колонки — значение необязательное</li>
+                <li><code>→ таблица.колонка</code> — куда ведёт внешний ключ</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Цвета</h3>
+            <ul>
+                <li><b style="color:#6ea8fe">синий</b> — независимые справочники (bank_detail, customer, employee, film)</li>
+                <li><b style="color:#37d399">зелёный</b> — таблицы операций (sale, payroll, warehouse)</li>
+                <li><b style="color:#f5c451">жёлтый</b> — учёт экземпляров (film_stock)</li>
+            </ul>
+        </div>
+        <div class="card" id="details-card">
+            <h3>Подробности таблицы</h3>
+            <ul id="details"><li>Нажмите на любую таблицу на диаграмме.</li></ul>
+        </div>
+    </div>
+
+    <footer class="note">
+        Диаграмма отражает файл <code>postgres/01_schema.sql</code>. Версия для MySQL 8 описывает те же
+        8 сущностей и проверяется на странице «Проверка БД»: там же сверяются типы и количество ограничений.
+    </footer>
+</main>
+
+<script src="assets/data-embedded.js"></script>
+<script src="assets/sql-model.js"></script>
+<script src="assets/schema-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+﻿=== 1. BALANCE (DELIMITER lines stripped) ===
+  mysql\01_schema.sql      table_stmts=8    statements=59   OK
+  mysql\02_seed.sql        table_stmts=8    statements=22   OK
+  mysql\03_views.sql       table_stmts=8    statements=8    OK
+  mysql\04_queries.sql     table_stmts=8    statements=22   OK
+  mysql\05_variables.sql   table_stmts=8    statements=36   OK
+  postgres\01_schema.sql   table_stmts=8    statements=121  OK
+  postgres\02_seed.sql     table_stmts=8    statements=12   OK
+  postgres\03_views.sql    table_stmts=8    statements=13   OK
+  postgres\04_queries.sql  table_stmts=8    statements=22   OK
+  postgres\05_variables.sql table_stmts=8    statements=26   OK
+
+=== 2. FOREIGN KEYS ===
+  checked: 14
+
+=== 3. INSERT COLUMNS ===
+  checked: 24
+
+=== 4. alias.column REFERENCES ===
+  mysql\01_schema.sql      stmts_with_FROM=10   refs=25   problems=0
+  mysql\02_seed.sql        stmts_with_FROM=2    refs=10   problems=0
+  mysql\03_views.sql       stmts_with_FROM=6    refs=75   problems=0
+  mysql\04_queries.sql     stmts_with_FROM=14   refs=24   problems=0
+  mysql\05_variables.sql   stmts_with_FROM=1    refs=2    problems=0
+  postgres\01_schema.sql   stmts_with_FROM=5    refs=10   problems=0
+  postgres\02_seed.sql     stmts_with_FROM=2    refs=10   problems=0
+  postgres\03_views.sql    stmts_with_FROM=6    refs=70   problems=0
+  postgres\04_queries.sql  stmts_with_FROM=13   refs=24   problems=0
+  postgres\05_variables.sql stmts_with_FROM=1    refs=4    problems=0
+
+=== 5. LEFTOVER MARKERS ===
+  none
+
+RESULT: all checks passed

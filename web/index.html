@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка БД «Прокат фильмов»</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">🎬 Прокат фильмов <span class="ver">SQL</span></div>
+    <nav>
+        <a href="index.html" class="active">Проверка БД</a>
+        <a href="schema.html">Схема</a>
+        <a href="#vars">Переменные</a>
+        <a href="#files">Файлы</a>
+    </nav>
+    <div class="spacer"></div>
+    <div class="built" id="built"></div>
+</header>
+
+<main>
+    <h1>Проверка базы данных «Прокат фильмов»</h1>
+    <p class="lead">
+        Страница разбирает настоящие файлы проекта <code>postgres/*.sql</code> и <code>mysql/*.sql</code>
+        тем же способом, что и сервер: делит текст на инструкции, читает таблицы, ключи, ограничения
+        и тестовые данные, а затем проверяет их между собой. Сервер БД не нужен — всё считается в браузере.
+    </p>
+
+    <div id="summary"></div>
+
+    <h2>Показатели схемы <span class="count" id="stats-note"></span></h2>
+    <div class="stats" id="stats-pg"></div>
+    <div class="stats" id="stats-my" style="margin-top:10px"></div>
+
+    <h2>Проверки <span class="count" id="checks-count"></span></h2>
+    <div class="filters" id="filters"></div>
+    <div id="checks"></div>
+
+    <h2 id="files">Файлы проекта <span class="count" id="files-count"></span></h2>
+    <div class="card" style="padding:6px 8px">
+        <table class="files">
+            <thead>
+                <tr>
+                    <th>Файл</th>
+                    <th class="num">Инструкций</th>
+                    <th>Что внутри</th>
+                    <th class="num">Символов</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="files-body"></tbody>
+        </table>
+    </div>
+
+    <h2 id="vars">Переменные: четыре разных механизма</h2>
+    <p class="lead">
+        Одинаковое слово «переменная» в PostgreSQL и MySQL означает разные вещи. Ниже — шпаргалка
+        и готовые файлы <code>05_variables.sql</code> с рабочими примерами (демонстрационная продажа
+        в них откатывается через <code>ROLLBACK</code>, данные не портятся).
+    </p>
+    <div class="card">
+        <table class="cheat">
+            <thead>
+                <tr><th>Смысл</th><th>PostgreSQL</th><th>MySQL 8</th><th>Где живёт</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Переменная клиента</td>
+                    <td><code>\set x 4</code> → <code>:x</code>, строка — <code>:'x'</code></td>
+                    <td><code>SET @x := 4</code> → <code>@x</code></td>
+                    <td>в консоли / сессии, сервер её не видит</td>
+                </tr>
+                <tr>
+                    <td>Результат запроса в переменную</td>
+                    <td><code>SELECT … \gset prefix_</code></td>
+                    <td><code>SELECT … INTO @a, @b</code></td>
+                    <td>одна строка запроса</td>
+                </tr>
+                <tr>
+                    <td>Локальная переменная кода</td>
+                    <td><code>DECLARE v_title varchar(200);</code> в <code>DO $$ … $$</code> / функции</td>
+                    <td><code>DECLARE v_title VARCHAR(200);</code> в <code>BEGIN … END</code></td>
+                    <td>внутри функции, процедуры, триггера</td>
+                </tr>
+                <tr>
+                    <td>Параметр функции</td>
+                    <td><code>fn_pick_warehouse(p_film_id integer)</code></td>
+                    <td><code>fn_pick_warehouse(p_film_id INT UNSIGNED)</code></td>
+                    <td>передаёт вызывающий</td>
+                </tr>
+                <tr>
+                    <td>Настройка сессии</td>
+                    <td><code>set_config('film_rental.film_id','4',false)</code> / <code>current_setting(…)</code></td>
+                    <td>ближайший аналог — <code>@x</code> или таблица настроек</td>
+                    <td>до конца соединения</td>
+                </tr>
+                <tr>
+                    <td>Поля строки в триггере</td>
+                    <td><code>NEW.</code> / <code>OLD.</code> (в MySQL так же)</td>
+                    <td><code>NEW.title</code>, <code>OLD.stock_qty</code></td>
+                    <td>тело триггера</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="hint">
+            Типичная ошибка: ждать от <code>:x</code> в psql и от <code>@x</code> в MySQL одинакового поведения.
+            Первое подставляеться текстом ещё до отправки запроса, второе — значение на стороне сервера.
+        </p>
+    </div>
+
+    <div class="tabs" id="vars-tabs"></div>
+    <pre class="code" id="vars-code">загрузка…</pre>
+
+    <footer class="note">
+        Проверки выполняются по тексту файлов, без запуска сервера: это ловит несуществующие таблицы,
+        колонки, «сирот» во внешних ключах, нарушения CHECK/UNIQUE/ENUM и расхождения между
+        двумя версиями схемы. Окончательную гарантию даёт запуск на реальном сервере — команды есть в README.
+    </footer>
+</main>
+
+<script src="assets/data-embedded.js"></script>
+<script src="assets/sql-model.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
